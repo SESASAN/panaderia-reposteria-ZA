@@ -2,7 +2,7 @@
     <nav class="box-border flex h-[95px] items-center justify-between bg-[#d6c0a0] py-1 px-2.5 max-768:h-auto max-768:flex-col max-768:gap-2.5 max-768:px-4 max-768:py-2.5">
         <a href="/">
             <div class="logo flex items-center">
-                <img src="{{ asset('images/logoconnegro.png') }}" alt="Zhandra Araujo Panadería Repostería" width="130" height="130" class="w-[130px]" loading="lazy" decoding="async">
+                <img src="{{ asset('images/logoconnegro.png') }}" alt="Zhandra Araujo Panadería Repostería" width="130" height="130" class="w-[130px]" fetchpriority="high" decoding="async">
             </div>
         </a>
 
@@ -24,7 +24,7 @@
     </nav>
 
     <div class="banner mx-auto mt-5 box-border flex w-full max-w-[1200px] flex-wrap items-center justify-center gap-5 px-10">
-        <img src="{{ asset('images/banner3.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" loading="lazy" decoding="async">
+        <img src="{{ asset('images/banner3.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" fetchpriority="high" decoding="async">
         <img src="{{ asset('images/logomama.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" loading="lazy" decoding="async">
         <img src="{{ asset('images/bagge-roll.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" loading="lazy" decoding="async">
     </div>

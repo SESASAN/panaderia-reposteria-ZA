@@ -36,12 +36,18 @@
 
     @push('scripts')
         <script>
+            const cache = new Map();
             document.getElementById('categoriaSelect').addEventListener('change', function () {
                 const categoria = this.value;
                 const container = document.getElementById('productosContainer');
+                if (cache.has(categoria)) {
+                    container.innerHTML = cache.get(categoria);
+                    return;
+                }
                 fetch(`/productos/categoria/${categoria}`)
                     .then(response => response.text())
                     .then(html => {
+                        cache.set(categoria, html);
                         container.innerHTML = html;
                     })
                     .catch(error => console.error('Error cargando productos:', error));

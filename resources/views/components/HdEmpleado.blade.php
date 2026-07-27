@@ -2,7 +2,7 @@
     <nav class="flex h-24 items-center justify-between bg-[#d6c0a0] px-4 text-[18px] max-768:h-auto max-768:flex-col max-768:gap-2.5 max-768:px-4 max-768:py-2.5">
         <a href="/dashboard">
             <div class="logo flex items-center">
-                <img src="{{ asset('images/logoconnegro.png') }}" alt="Logo" width="120" height="120" class="w-[120px]" loading="lazy" decoding="async">
+                <img src="{{ asset('images/logoconnegro.png') }}" alt="Logo" width="120" height="120" class="w-[120px]" fetchpriority="high" decoding="async">
             </div>
         </a>
 
