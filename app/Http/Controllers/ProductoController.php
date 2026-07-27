@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreProductoReposteriaRequest;
 use App\Http\Requests\StoreProductoPanaderiaRequest;
-use App\Models\Producto;
+use App\Http\Requests\StoreProductoReposteriaRequest;
 use App\Models\Categoria;
+use App\Models\Producto;
 use Illuminate\Support\Facades\Auth;
 
 class ProductoController extends Controller
@@ -13,22 +13,27 @@ class ProductoController extends Controller
     // ====== VISTAS DE ÍNDICE ======
     public function reposteria()
     {
-        $productos = Producto::where('categoria_id', 2)->paginate(10);
+        $productos = Producto::where('categoria_id', 2)
+            ->select(['id', 'nombre', 'slug', 'precio', 'imagen', 'categoria_id'])
+            ->paginate(10);
+
         return view('reposteria.index', compact('productos'));
     }
 
     public function panaderia()
     {
-        $productos = Producto::where('categoria_id', 1)->paginate(10);
+        $productos = Producto::where('categoria_id', 1)
+            ->select(['id', 'nombre', 'slug', 'precio', 'imagen', 'categoria_id'])
+            ->paginate(10);
 
         return view('panaderia.index', compact('productos'));
     }
-
 
     // ====== CREATE ======
     public function create()
     {
         $categorias = Categoria::all();
+
         return view('productos.create', compact('categorias'));
     }
 
@@ -36,7 +41,7 @@ class ProductoController extends Controller
     {
         return view('reposteria.create', [
             'categorias' => Categoria::all(),
-            'categoriaDefault' => 2
+            'categoriaDefault' => 2,
         ]);
     }
 
@@ -44,7 +49,7 @@ class ProductoController extends Controller
     {
         return view('panaderia.create', [
             'categorias' => Categoria::all(),
-            'categoriaDefault' => 1
+            'categoriaDefault' => 1,
         ]);
     }
 
@@ -55,11 +60,12 @@ class ProductoController extends Controller
         $data['categoria_id'] = 2;
         if ($request->hasFile('imagen')) {
             $imagen = $request->file('imagen');
-            $nombreImagen = time() . '_' . $imagen->getClientOriginalName();
+            $nombreImagen = time().'_'.$imagen->getClientOriginalName();
             $imagen->move(public_path('images/'), $nombreImagen);
-            $data['imagen'] = 'images/' . $nombreImagen;
+            $data['imagen'] = 'images/'.$nombreImagen;
         }
         Producto::create($data);
+
         return redirect()->route('reposteria');
     }
 
@@ -69,28 +75,31 @@ class ProductoController extends Controller
         $data['categoria_id'] = 1;
         if ($request->hasFile('imagen')) {
             $imagen = $request->file('imagen');
-            $nombreImagen = time() . '_' . $imagen->getClientOriginalName();
+            $nombreImagen = time().'_'.$imagen->getClientOriginalName();
             $imagen->move(public_path('images/'), $nombreImagen);
-            $data['imagen'] = 'images/' . $nombreImagen;
+            $data['imagen'] = 'images/'.$nombreImagen;
         }
         Producto::create($data);
+
         return redirect()->route('panaderia');
     }
 
     // ====== SHOW ======
     public function showReposteria(Producto $producto)
     {
-        if (Auth::check()){
+        if (Auth::check()) {
             return view('reposteria.show', compact('producto'));
         }
+
         return view('Clientes.productos', compact('producto'));
     }
 
     public function showPanaderia(Producto $producto)
     {
-        if (Auth::check()){
+        if (Auth::check()) {
             return view('panaderia.show', compact('producto'));
         }
+
         return view('Clientes.productos', compact('producto'));
     }
 
@@ -98,52 +107,58 @@ class ProductoController extends Controller
     public function editReposteria(Producto $producto)
     {
         $categorias = Categoria::all();
+
         return view('reposteria.edit', compact('producto', 'categorias'));
     }
 
     public function editPanaderia(Producto $producto)
     {
         $categorias = Categoria::all();
+
         return view('panaderia.edit', compact('producto', 'categorias'));
     }
 
     // ====== UPDATE ======
     public function updateReposteria(StoreProductoReposteriaRequest $request, Producto $producto)
     {
-    $data = $request->validated();
-    if ($request->hasFile('imagen')) {
-        $imagen = $request->file('imagen');
-        $nombreImagen = time() . '_' . $imagen->getClientOriginalName();
-        $imagen->move(public_path('images/'), $nombreImagen);
-        $data['imagen'] = 'images/' . $nombreImagen;
-    }
-    $producto->update($data);
-    return redirect()->route('reposteria');
+        $data = $request->validated();
+        if ($request->hasFile('imagen')) {
+            $imagen = $request->file('imagen');
+            $nombreImagen = time().'_'.$imagen->getClientOriginalName();
+            $imagen->move(public_path('images/'), $nombreImagen);
+            $data['imagen'] = 'images/'.$nombreImagen;
+        }
+        $producto->update($data);
+
+        return redirect()->route('reposteria');
     }
 
     public function updatePanaderia(StoreProductoPanaderiaRequest $request, Producto $producto)
     {
-    $data = $request->validated();
-    if ($request->hasFile('imagen')) {
-        $imagen = $request->file('imagen');
-        $nombreImagen = time() . '_' . $imagen->getClientOriginalName();
-        $imagen->move(public_path('images/'), $nombreImagen);
-        $data['imagen'] = 'images/' . $nombreImagen;
-    }
-    $producto->update($data);
-    return redirect()->route('panaderia');
+        $data = $request->validated();
+        if ($request->hasFile('imagen')) {
+            $imagen = $request->file('imagen');
+            $nombreImagen = time().'_'.$imagen->getClientOriginalName();
+            $imagen->move(public_path('images/'), $nombreImagen);
+            $data['imagen'] = 'images/'.$nombreImagen;
+        }
+        $producto->update($data);
+
+        return redirect()->route('panaderia');
     }
 
     // ====== DELETE ======
     public function destroyReposteria(Producto $producto)
     {
         $producto->delete();
+
         return redirect()->route('reposteria');
     }
 
     public function destroyPanaderia(Producto $producto)
     {
         $producto->delete();
+
         return redirect()->route('panaderia');
     }
 
@@ -151,11 +166,10 @@ class ProductoController extends Controller
     {
         $categoria_id = $categoria === 'panaderia' ? 1 : 2;
 
-        $productos = Producto::where('categoria_id', $categoria_id)->get();
+        $productos = Producto::where('categoria_id', $categoria_id)
+            ->select(['id', 'nombre', 'slug', 'precio', 'imagen'])
+            ->get();
 
-        // ¡Esta es la corrección!
         return view('partials.productos', compact('productos'));
     }
-
-
 }

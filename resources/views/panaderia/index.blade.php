@@ -1,159 +1,25 @@
 <x-Empleado>
-    <!DOCTYPE html>
-    <html lang="es">
+    <div class="panaderia-card mx-auto my-[60px] max-w-[420px] rounded-[10px] bg-cafe-500 p-[30px_25px] text-white shadow-[0_4px_10px_rgba(0,0,0,0.3)] max-768:my-[30px] max-768:mx-4 max-768:p-5">
+        <h1 class="panaderia-title mb-[25px] text-left font-serif text-[28px] font-bold text-[#2e1f12] max-768:text-center max-768:text-[22px]">Panadería</h1>
 
-    <head>
-        <meta charset="UTF-8">
-        <title>Panadería</title>
+        <div class="boton-contenedor mb-[30px] text-center">
+            <a href="{{ route('panaderia.create') }}" class="boton-nuevo inline-block cursor-pointer rounded-lg border-0 bg-cafe-650 px-6 py-2.5 text-base font-bold text-white shadow-[0_4px_0_#6b3e22] transition-colors duration-300 hover:bg-cafe-700 max-768:w-full max-768:p-3 max-768:text-base">Nuevo producto</a>
+        </div>
 
-        <div class="panaderia-card">
-            <h1 class="panaderia-title">Panadería</h1>
-
-            <div class="boton-contenedor">
-                <a href="{{ route('panaderia.create') }}" class="boton-nuevo">Nuevo producto</a>
-            </div>
-
-            <!-- Lista de productos -->
-            <div class="productos-contenedor">
-                <h2 class="productos-titulo">Nuestros productos</h2>
-                <ul class="productos-lista">
-                    @foreach ($productos as $producto)
-                        @if ($producto->categoria_id == 1)
-                            <li class="producto-item">
-                                <div>
-                                    <img src="{{ asset($producto->imagen) }}" alt="{{ $producto->nombre }}"
-                                    class="w-16 h-16 rounded-full">
-                                    <a href="{{ route('panaderia.show', $producto) }}" class="producto-link">
-                                        {{ $producto->nombre }}
-                                    </a>
-                                </div>
-
-                            </li>
-                        @endif
-                    @endforeach
-                </ul>
-            </div>
-
-            <!-- Paginación (comentada) -->
-            {{--
-    <div class="">
-        {{ $posts->links() }}
+        <div class="productos-contenedor rounded-lg bg-cafe-300 p-5">
+            <h2 class="productos-titulo mb-[15px] text-left text-[20px] font-bold text-[#3b2b1f] max-768:text-center max-768:text-[18px]">Nuestros productos</h2>
+            <ul class="productos-lista m-0 list-none p-0">
+                @foreach ($productos as $producto)
+                    @if ($producto->categoria_id == 1)
+                        <li class="producto-item mb-2.5 flex items-center gap-2.5 rounded-md bg-[#ede0d4] p-2.5 px-[15px] text-left text-[#3b2b1f] max-768:p-3 max-768:text-[0.95rem]">
+                            <img src="{{ asset($producto->imagen) }}" alt="{{ $producto->nombre }}" class="aspect-square h-[64px] w-[64px] rounded-full object-cover" width="64" height="64" loading="lazy" decoding="async">
+                            <a href="{{ route('panaderia.show', $producto) }}" class="producto-link font-medium text-inherit no-underline hover:text-cafe-650">
+                                {{ $producto->nombre }}
+                            </a>
+                        </li>
+                    @endif
+                @endforeach
+            </ul>
+        </div>
     </div>
-    --}}
-            <style>
-                body {
-                    background-color: #EEDBC0;
-                    /* Fondo cálido tipo café claro */
-                    font-family: 'Merriweather', serif;
-                }
-
-                .panaderia-card {
-                    max-width: 420px;
-                    margin: 60px auto;
-                    background-color: #b3926d;
-                    /* Fondo del contenedor, tipo café medio */
-                    padding: 30px 25px;
-                    border-radius: 10px;
-                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-                    color: #fff;
-                }
-
-                .panaderia-title {
-                    font-size: 28px;
-                    font-weight: bold;
-                    color: #2e1f12;
-                    margin-bottom: 25px;
-                    text-align: left;
-                }
-
-                .boton-contenedor {
-                    text-align: center;
-                    margin-bottom: 30px;
-                }
-
-                .boton-nuevo {
-                    background-color: #83502b;
-                    color: white;
-                    border: none;
-                    padding: 0.6rem 1.5rem;
-                    border-radius: 8px;
-                    font-weight: bold;
-                    font-size: 1rem;
-                    cursor: pointer;
-                    box-shadow: 0 4px 0 #6b3e22;
-                    transition: background-color 0.3s;
-                }
-
-                .boton-nuevo:hover {
-                    background-color: #6c3f20;
-                }
-
-                .productos-contenedor {
-                    background-color: #f6e4c8;
-                    padding: 20px;
-                    border-radius: 8px;
-                }
-
-                .productos-titulo {
-                    font-size: 20px;
-                    font-weight: bold;
-                    color: #3b2b1f;
-                    margin-bottom: 15px;
-                    text-align: left;
-                }
-
-                .productos-lista {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
-                }
-
-                .producto-item {
-                    background-color: #ede0d4;
-                    color: #3b2b1f;
-                    padding: 10px 15px;
-                    border-radius: 6px;
-                    margin-bottom: 10px;
-                    text-align: left;
-                }
-
-                .producto-link {
-                    text-decoration: none;
-                    color: inherit;
-                    font-weight: 500;
-                }
-
-                .producto-link:hover {
-                    color: #83502b;
-                }
-                @media (max-width: 768px) {
-            .panaderia-card {
-                margin: 30px 16px;
-                padding: 20px;
-            }
-
-            .panaderia-title {
-                font-size: 22px;
-                text-align: center;
-            }
-
-            .productos-titulo {
-                font-size: 18px;
-                text-align: center;
-            }
-
-            .boton-nuevo {
-                width: 100%;
-                font-size: 1rem;
-                padding: 0.75rem;
-            }
-
-            .producto-item {
-                padding: 12px;
-                font-size: 0.95rem;
-            }
-        }
-            </style>
-
-    </html>
 </x-Empleado>

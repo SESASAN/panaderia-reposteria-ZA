@@ -1,261 +1,31 @@
 <x-Empleado>
-    <!-- Encabezado -->
-    <div class="encabezado-producto">
-        <h1 class="titulo-producto">Producto</h1>
-        <div class="volver-btn">
-            <a href="{{ route('panaderia') }}">Volver</a>
+    <div class="encabezado-producto relative rounded-[15px] bg-cafe-200 p-[30px] text-center max-768:p-5">
+        <h1 class="titulo-producto m-0 font-serif text-[32px] font-bold text-[#3e2a1f] max-768:text-[26px] max-480:text-[22px]">Producto</h1>
+        <div class="volver-btn absolute left-5 top-5 max-768:static max-768:mt-2.5 max-768:text-center">
+            <a href="{{ route('panaderia') }}" class="absolute left-[-123px] top-5 rounded-md bg-cafe-300 px-4 py-2 text-[14px] font-bold text-cafe-650 no-underline shadow-[inset_0_-2px_0_rgba(0,0,0,0.1)] transition-all duration-300 hover:bg-cafe-400 hover:text-[#5e3520] max-768:static max-768:left-auto max-768:top-auto max-768:mx-auto max-768:inline-block">Volver</a>
         </div>
     </div>
 
-    <!-- Contenedor principal -->
-    <div class="producto-card">
-        <div class="info-producto">
-            <h2 class="producto-nombre">Nombre: {{ $producto->nombre }}</h2>
-            <p class="producto-descripcion">{{ $producto->descripcion }}</p>
+    <div class="producto-card mx-auto my-10 max-w-[720px] rounded-[12px] bg-cafe-500 p-[30px] text-[#3e2a1f] shadow-[0_6px_18px_rgba(0,0,0,0.15)] max-768:my-[30px] max-768:max-w-[90%] max-768:p-5">
+        <div class="info-producto mb-[30px] rounded-[12px] bg-cafe-300 p-6">
+            <h2 class="producto-nombre mb-2.5 font-serif text-[26px] font-bold max-768:text-[22px] max-480:text-[20px]">Nombre: {{ $producto->nombre }}</h2>
+            <p class="producto-descripcion mb-5 text-base max-768:text-[15px]">{{ $producto->descripcion }}</p>
 
-            <div class="producto-imagen-contenedor">
-                <img
-                src="{{ asset($producto->imagen) }}"
-                    alt="Imagen del producto"
-                    class="producto-imagen"
-                />
+            <div class="producto-imagen-contenedor mb-5 text-center">
+                <img src="{{ asset($producto->imagen) }}" alt="Imagen del producto" class="producto-imagen mx-auto h-auto max-w-[280px] rounded-[10px] shadow-[0_2px_10px_rgba(0,0,0,0.2)] max-768:max-w-[220px] max-480:max-w-[180px]" width="280" height="280" loading="lazy" decoding="async">
             </div>
 
-            <p class="producto-precio">Precio: ${{ $producto->precio }}</p>
+            <p class="producto-precio mt-2.5 text-[20px] font-bold max-768:text-[18px] max-480:text-[16px]">Precio: ${{ $producto->precio }}</p>
         </div>
 
-        <!-- Acciones -->
-        <div class="acciones-producto">
-            <a
-                href="{{route('panaderia.edit', $producto)}}" class="btn-editar">Editar Producto</a>
+        <div class="acciones-producto mt-5 flex flex-wrap justify-between gap-4 max-768:flex-col max-768:gap-3">
+            <a href="{{ route('panaderia.edit', $producto) }}" class="btn-editar inline-block cursor-pointer rounded-lg border-0 bg-[#b57e1e] px-[22px] py-2.5 text-center text-[14px] font-bold text-white no-underline shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] transition-colors duration-300 hover:bg-[#a06713] max-768:w-full max-768:p-3 max-768:text-base">Editar Producto</a>
 
-            <form action="{{route('panaderia.destroy', $producto)}}" method="POST" class="inline-block">
+            <form action="{{ route('panaderia.destroy', $producto) }}" method="POST" class="inline-block">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn-eliminar">Eliminar Producto</button>
+                <button type="submit" class="btn-eliminar inline-block cursor-pointer rounded-lg border-0 bg-[#a03c3c] px-[22px] py-2.5 text-center text-[14px] font-bold text-white no-underline shadow-[inset_0_-2px_0_rgba(0,0,0,0.2)] transition-colors duration-300 hover:bg-[#7a1e1e] max-768:w-full max-768:p-3 max-768:text-base">Eliminar Producto</button>
             </form>
         </div>
     </div>
-    <style>
-        body {
-            background-color: #EEDBC0;
-            font-family: 'Merriweather', serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        .encabezado-producto {
-
-            padding: 30px 20px;
-            text-align: center;
-            position: relative;
-        }
-
-        .titulo-producto {
-            font-size: 32px;
-            font-weight: bold;
-            color: #3e2a1f;
-        }
-
-        .volver-btn {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-        }
-
-        .volver-btn a {
-            position: absolute;
-            top: 20px;
-            left: -123px; /* antes: 20px */
-            font-size: 14px;
-            font-weight: bold;
-            color: #83502b;
-            background-color: #f6e4c8;
-            padding: 8px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
-            transition: 0.3s;
-        }
-
-        .volver-btn a:hover {
-            background-color: #d9c1a5;
-            color: #5e3520;
-        }
-
-        .producto-card {
-            max-width: 720px;
-            margin: 40px auto;
-            background-color: #b3926d;
-            color: #3e2a1f;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-        }
-
-        .info-producto {
-            background-color: #f6e4c8;
-            margin-bottom: 30px;
-            padding: 1.5rem;
-            border-radius: 12px;
-        }
-
-        .producto-nombre {
-            font-size: 26px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .producto-descripcion {
-            font-size: 16px;
-            margin-bottom: 20px;
-        }
-
-        .producto-imagen-contenedor {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .producto-imagen {
-            max-width: 280px;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        .producto-precio {
-            font-size: 20px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .acciones-producto {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .btn-editar,
-        .btn-eliminar {
-            padding: 10px 22px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            text-align: center;
-            transition: background 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: white;
-            display: inline-block;
-            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
-        }
-
-        .btn-editar {
-            background-color: #b57e1e;
-        }
-
-        .btn-editar:hover {
-            background-color: #a06713;
-        }
-
-        .btn-eliminar {
-            background-color: #a03c3c;
-            border: none;
-        }
-
-        .btn-eliminar:hover {
-            background-color: #7a1e1e;
-        }
-        @media (max-width: 768px) {
-        .titulo-producto {
-            font-size: 26px;
-        }
-
-        .volver-btn {
-            position: static;  /* quita absolute */
-            margin-top: 10px;  /* separa un poco del título */
-            text-align: center; /* si quieres centrar el botón */
-        }
-
-        .volver-btn a {
-            position: static;
-            display: inline-block;
-            margin: 0 auto;
-            left: auto;
-            top: auto;
-            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
-        }
-
-
-        .producto-card {
-            max-width: 90%;
-            padding: 20px;
-            margin: 20px auto;
-        }
-
-        .producto-nombre {
-            font-size: 22px;
-        }
-
-        .producto-descripcion {
-            font-size: 14px;
-        }
-
-        .producto-imagen {
-            max-width: 200px;
-            margin: 0 auto;
-            display: block;
-        }
-
-        .producto-precio {
-            font-size: 18px;
-        }
-
-        .acciones-producto {
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .btn-editar,
-        .btn-eliminar {
-            width: 100%;
-            padding: 12px 0;
-            font-size: 16px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .titulo-producto {
-            font-size: 20px;
-        }
-
-        .producto-nombre {
-            font-size: 18px;
-        }
-
-        .producto-descripcion {
-            font-size: 13px;
-        }
-
-        .producto-imagen {
-            max-width: 150px;
-        }
-
-        .producto-precio {
-            font-size: 16px;
-        }
-
-        .acciones-producto {
-            gap: 10px;
-        }
-
-        .btn-editar,
-        .btn-eliminar {
-            font-size: 14px;
-            padding: 10px 0;
-        }
-    }
-    </style>
 </x-Empleado>

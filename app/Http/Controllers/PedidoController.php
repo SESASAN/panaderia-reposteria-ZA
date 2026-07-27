@@ -3,31 +3,27 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePedidoRequest;
-use App\Models\Pedido;
 use App\Models\Cliente;
 use App\Models\DetallePedido;
+use App\Models\Pedido;
 use App\Models\Producto;
 use Illuminate\Http\Request;
 
 class PedidoController extends Controller
 {
-
     public function index()
     {
-        // Usar distinct() para evitar duplicados por JOIN implícito
         $pedidos = Pedido::with(['cliente', 'detalles.producto'])
-                    ->orderBy('id', 'desc')
-                    ->get()
-                    ->unique('id'); // Elimina duplicados a nivel de colección
+            ->orderBy('id', 'desc')
+            ->get();
 
         return view('empleados.dashboard', compact('pedidos'));
     }
 
-
-
     public function create()
     {
         $clientes = Cliente::all();
+
         return view('pedidos.create', compact('clientes'));
     }
 
@@ -78,7 +74,6 @@ class PedidoController extends Controller
             ->with('success', 'Tu pedido ha sido realizado con éxito');
     }
 
-
     public function show(Pedido $pedido)
     {
         return view('pedidos.show', compact('pedido'));
@@ -87,24 +82,28 @@ class PedidoController extends Controller
     public function edit(Pedido $pedido)
     {
         $clientes = Cliente::all();
+
         return view('pedidos.edit', compact('pedido', 'clientes'));
     }
 
     public function update(StorePedidoRequest $request, Pedido $pedido)
     {
         $pedido->update($request->all());
+
         return redirect()->route('pedidos.index');
     }
 
     public function aceptar(Pedido $pedido)
     {
         $pedido->update(['estado' => 'activo']);
+
         return redirect()->route('dashboard');
     }
 
     public function rechazar(Pedido $pedido)
     {
         $pedido->update(['estado' => 'rechazado']);
+
         return redirect()->route('dashboard');
     }
 
@@ -118,5 +117,4 @@ class PedidoController extends Controller
 
         return redirect()->route('dashboard');
     }
-
 }
