@@ -1,14 +1,65 @@
 @import 'tailwindcss';
-@import '@fontsource/nunito/400.css'; /* Peso regular */
-@import '@fontsource/nunito/700.css'; /* Peso bold */
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Variantes `max-*` para mantener los breakpoints originales del proyecto */
+@custom-variant max-480 (@media (max-width: 480px));
+@custom-variant max-576 (@media (max-width: 576px));
+@custom-variant max-600 (@media (max-width: 600px));
+@custom-variant max-768 (@media (max-width: 768px));
+@custom-variant max-992 (@media (max-width: 992px));
+
 @theme {
-    --font-sans: 'Nunito', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-cafe-50:  #f5e7d3;
+    --color-cafe-100: #f5e3cf;
+    --color-cafe-200: #eedbc0;
+    --color-cafe-300: #f6e4c8;
+    --color-cafe-400: #d9c1a5;
+    --color-cafe-500: #b3926d;
+    --color-cafe-600: #8b5e34;
+    --color-cafe-650: #83502b;
+    --color-cafe-700: #6b3e26;
+    --color-cafe-800: #4b3621;
+    --color-cafe-900: #3b2200;
+    --color-cafe-250: #d6c0a0;
+
+    --font-serif: 'Merriweather', ui-serif, Georgia, serif;
 }
 
+@layer base {
+    input,
+    textarea,
+    select {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.6rem;
+        margin-bottom: 1rem;
+        border: 0;
+        border-radius: 8px;
+        background-color: #f7ede5;
+        font-size: 1rem;
+        font-family: inherit;
+        color: inherit;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: 2px solid #a05c2c;
+        outline-offset: 0;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 0.3rem;
+        color: var(--color-cafe-900);
+    }
+
+    a {
+        color: inherit;
+        text-decoration: inherit;
+    }
+}

@@ -1,199 +1,31 @@
-<!DOCTYPE html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <title>Header</title>
-</head>
-<body>
-    <header>
-    <nav class="navbar">
+<header>
+    <nav class="box-border flex h-[95px] items-center justify-between bg-[#d6c0a0] py-1 px-2.5 max-768:h-auto max-768:flex-col max-768:gap-2.5 max-768:px-4 max-768:py-2.5">
         <a href="/">
-        <div class="logo">
-            <img src="{{ asset('images/logoconnegro.png') }}" alt="Zhandra Araujo Panadería Repostería" class="logo">
-        </div>
+            <div class="logo flex items-center">
+                <img src="{{ asset('images/logoconnegro.png') }}" alt="Zhandra Araujo Panadería Repostería" width="130" height="130" class="w-[130px]" fetchpriority="high" decoding="async">
+            </div>
         </a>
-        <ul class="nav-links">
-            <li class="dropdown">
-                <a href="#" class="dropbtn">Empleados</a>
-                <div class="dropdown-content">
-                    <form action="{{ route('login') }}" method="POST">
+
+        <ul class="nav-links m-0 flex w-full list-none items-center justify-center p-0 max-768:w-full max-768:flex-col max-768:items-stretch max-768:justify-center max-768:gap-3">
+            <li class="dropdown group relative">
+                <a href="#" class="dropbtn block py-2.5 text-center font-serif text-[25px] text-cafe-700 no-underline px-[15px] max-768:border-b max-768:border-black max-768:m-0 max-768:p-3 max-768:text-center max-768:border-t-0 max-768:border-x-0">Empleados</a>
+                <div class="dropdown-content absolute z-10 hidden w-[250px] rounded-[5px] bg-[#b7a284] p-[15px] shadow-[0_4px_8px_rgba(0,0,0,0.3)] group-hover:block max-768:static max-768:w-full max-768:shadow-none max-768:mt-2.5">
+                    <form action="{{ route('login') }}" method="POST" class="flex flex-col">
                         @csrf
-                        <label for="username">Usuario:</label>
-                        <input type="text" id="username" name="username" placeholder="Usuario">
-                        <label for="password">Contraseña:</label>
-                        <input type="password" id="password" name="password" placeholder="Contraseña">
-                        <button type="submit">Ingresar</button>
+                        <label for="username" class="mb-1 block font-bold text-cafe-900">Usuario:</label>
+                        <input type="text" id="username" name="username" placeholder="Usuario" required class="mb-2.5 box-border w-full rounded-[5px] border-2 border-cafe-600 bg-cafe-100 p-2.5 text-cafe-800">
+                        <label for="password" class="mb-1 block font-bold text-cafe-900">Contraseña:</label>
+                        <input type="password" id="password" name="password" placeholder="Contraseña" required class="mb-2.5 box-border w-full rounded-[5px] border-2 border-cafe-600 bg-cafe-100 p-2.5 text-cafe-800">
+                        <button type="submit" class="cursor-pointer rounded-[5px] border-none bg-cafe-600 p-2.5 font-bold text-white">Ingresar</button>
                     </form>
                 </div>
             </li>
         </ul>
     </nav>
 
-    <div class="banner">
-        <img src="{{ asset('images/banner3.png') }}" alt="Banner" class="banner-img">
-        <img src="{{ asset('images/logomama.png') }}" alt="Banner" class="banner-img">
-        <img src="{{ asset('images/bagge-roll.png') }}" alt="Banner" class="banner-img">
+    <div class="banner mx-auto mt-5 box-border flex w-full max-w-[1200px] flex-wrap items-center justify-center gap-5 px-10">
+        <img src="{{ asset('images/banner3.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" fetchpriority="high" decoding="async">
+        <img src="{{ asset('images/logomama.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" loading="lazy" decoding="async">
+        <img src="{{ asset('images/bagge-roll.png') }}" alt="Banner" class="banner-img aspect-[4/3] w-[30%] max-w-[400px] rounded-[20px] object-cover max-768:w-[90%] max-768:max-w-full" width="400" height="300" loading="lazy" decoding="async">
     </div>
-<header>
-</body>
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Merriweather', serif;
-    }
-
-
-    img {
-        width: 55px; /* Ancho fijo */
-        height: auto; /* Mantiene la proporción original */
-    }
-
-    .navbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: rgb(214, 192, 160);
-        padding: 4px 10px;
-        height: 95px; /* ALTURA FIJA */
-        box-sizing: border-box;
-    }
-    .logo {
-        display: flex;
-        align-items: center;
-    }
-
-    .logo img {
-                width: 130px; /* Ajusta el tamaño según sea necesario */
-            }
-
-    .nav-links {
-        list-style: none;
-        display: flex;
-        justify-content: center; /* Centra los elementos */
-        align-items: center;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
-
-    .nav-links li {
-        position: relative;
-    }
-
-    .nav-links a {
-        color: black;
-        text-decoration: none;
-        padding: 10px 15px;
-        display: block;
-    }
-
-    .dropbtn{
-        text-align: center;
-        font-family: 'Merriweather', serif;
-        font-size: 25px;
-        color: #6b3e26;
-    }
-
-    .nav-links .dropdown-content {
-        display: none;
-        position: absolute;
-        background-color: rgb(183, 162, 132); /* Color café */
-        width: 250px;
-        padding: 15px;
-        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-        border-radius: 5px;
-        box-sizing: border-box; /* Mantiene el tamaño fijo */
-    }
-
-    .nav-links .dropdown-content form {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .nav-links .dropdown-content input,
-    .nav-links .dropdown-content button {
-        border: 2px solid #8b5e34; /* Borde café más claro */
-    background-color: #f5e3cf; /* Fondo beige claro */
-    padding: 10px; /* Espacio interno */
-    border-radius: 5px; /* Bordes redondeados */
-    color: #4b3621; /* Color del texto más oscuro */
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 10px;
-        box-sizing: border-box; /* Evita que el padding altere el tamaño */
-    }
-
-    .nav-links .dropdown-content button {
-        background-color: #8b5e34; /* Color café más claro */
-        color: white;
-        border: none;
-        cursor: pointer;
-    }
-
-    .nav-links .dropdown:hover .dropdown-content {
-        display: block;
-    }
-
-    .banner {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap; /* Por si no caben en una sola fila */
-        width: 100%;
-        margin-top: 20px;
-        gap: 20px;
-        padding: 0 40px; /* Espaciado lateral */
-        box-sizing: border-box;
-        max-width: 1200px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .banner-img {
-        width: 30%; /* Ajusta según cuántas imágenes tengas */
-        max-width: 400px;
-        border-radius: 20px;
-        height: auto; /* IMPORTANTE: quitar altura fija */
-        aspect-ratio: 4 / 3; /* Opcional, da una forma más uniforme */
-        object-fit: cover; /* Mantiene el recorte bonito */
-    }
-    @media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        height: auto;
-        box-sizing: border-box
-        gap: 10px;
-    }
-
-    .nav-links {
-        flex-direction: column;
-        width: 100%;
-        align-items: stretch;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .nav-links a {
-        padding: 12px;
-        text-align: center;
-        border-top: 1px solid #ccc;
-    }
-
-    .nav-links .dropdown-content {
-        position: static;
-        width: 100%;
-        box-shadow: none;
-        margin-top: 10px;
-    }
-
-    .banner-img {
-        width: 90%;
-        max-width: 100%;
-    }
-    }
-</style>
-</html>
+</header>
